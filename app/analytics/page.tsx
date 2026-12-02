@@ -51,28 +51,28 @@ export default function AnalyticsPage() {
     <AppShell>
       <header className="mb-8">
         <h1 className="text-2xl font-semibold tracking-tight md:text-3xl">Analytics</h1>
-        <p className="mt-1 text-zinc-400">Çalışma sürelerin ve alışkanlık performansın.</p>
+        <p className="mt-1.5 text-zinc-400">Çalışma sürelerin ve alışkanlık performansın.</p>
       </header>
 
       <section className="grid gap-4 sm:grid-cols-2 xl:grid-cols-5">
         {cards.map((c) => (
-          <div key={c.title} className="rounded-2xl border border-white/5 bg-white/[0.03] p-5">
-            <p className="text-sm text-zinc-400">{c.title}</p>
-            <p className="mt-2 text-2xl font-semibold">{c.value}</p>
-            <p className="mt-1 text-xs text-zinc-500">{c.detail}</p>
+          <div key={c.title} className="ui-card ui-lift p-5">
+            <p className="text-sm font-medium text-zinc-400">{c.title}</p>
+            <p className="mt-2 text-2xl font-semibold tracking-tight tabular-nums">{c.value}</p>
+            <p className="mt-1 text-xs text-zinc-400">{c.detail}</p>
           </div>
         ))}
       </section>
 
       <div className="mt-6 grid gap-6 xl:grid-cols-2">
-        <section className="rounded-2xl border border-white/5 bg-white/[0.03] p-5">
-          <h2 className="font-semibold">Son 7 Gün</h2>
+        <section className="ui-card p-5">
+          <h2 className="font-semibold tracking-tight">Son 7 Gün</h2>
           <div className="mt-6">
             <WeeklyBars items={weekValues} />
           </div>
         </section>
-        <section className="rounded-2xl border border-white/5 bg-white/[0.03] p-5">
-          <h2 className="font-semibold">Son 4 Hafta</h2>
+        <section className="ui-card p-5">
+          <h2 className="font-semibold tracking-tight">Son 4 Hafta</h2>
           <div className="mt-6">
             <WeeklyBars items={fourWeeks} />
           </div>

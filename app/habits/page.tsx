@@ -34,23 +34,23 @@ export default function HabitsPage() {
     <AppShell>
       <header className="mb-8">
         <h1 className="text-2xl font-semibold tracking-tight md:text-3xl">Habits</h1>
-        <p className="mt-1 text-zinc-400">Her gün yapmak istediğin küçük alışkanlıkları takip et.</p>
+        <p className="mt-1.5 text-zinc-400">Her gün yapmak istediğin küçük alışkanlıkları takip et.</p>
       </header>
 
-      <form onSubmit={addHabit} className="mb-6 flex gap-3 rounded-2xl border border-white/5 bg-white/[0.03] p-5">
+      <form onSubmit={addHabit} className="ui-card mb-6 flex gap-3 p-5">
         <input
           value={name}
           onChange={(e) => setName(e.target.value)}
           placeholder="Yeni alışkanlık (ör. 30 dk kitap oku)"
-          className="flex-1 rounded-lg border border-white/10 bg-white/5 px-3 py-2 text-sm text-zinc-100 outline-none focus:border-violet-500"
+          className="ui-input flex-1"
         />
-        <button type="submit" className="rounded-lg bg-violet-600 px-5 py-2 text-sm font-medium hover:bg-violet-500">
+        <button type="submit" className="ui-btn-primary">
           Ekle
         </button>
       </form>
 
       {data.habits.length === 0 ? (
-        <p className="text-sm text-zinc-500">Henüz alışkanlık yok. Yukarıdan ilk alışkanlığını ekle.</p>
+        <p className="text-sm text-zinc-400">Henüz alışkanlık yok. Yukarıdan ilk alışkanlığını ekle.</p>
       ) : (
         <ul className="space-y-3">
           {data.habits.map((h) => {
@@ -58,33 +58,36 @@ export default function HabitsPage() {
             return (
               <li
                 key={h.id}
-                className="flex flex-col gap-3 rounded-xl bg-white/[0.03] p-4 sm:flex-row sm:items-center"
+                className="ui-card ui-lift flex flex-col gap-4 p-4 sm:flex-row sm:items-center"
               >
                 <div className="flex-1">
-                  <p className="font-medium">{h.name}</p>
-                  <p className="text-xs text-zinc-500">Seri: {today && habitStreak(h, today)} gün</p>
+                  <p className="font-medium text-zinc-100">{h.name}</p>
+                  <p className="text-xs text-zinc-400">Seri: {today && habitStreak(h, today)} gün</p>
                 </div>
                 <div className="flex gap-1.5" aria-label="Son 7 gün">
                   {last7.map((d) => (
                     <span
                       key={d}
                       title={shortDate(d)}
-                      className={`h-3 w-3 rounded-full ${h.doneDates.includes(d) ? "bg-emerald-400" : "bg-white/10"}`}
+                      className={`h-3 w-3 rounded-full transition-colors ${h.doneDates.includes(d) ? "bg-emerald-400" : "bg-white/[0.08]"}`}
                     />
                   ))}
                 </div>
-                <div className="flex gap-2">
+                <div className="flex items-center gap-3">
                   <button
                     onClick={() => toggleToday(h.id)}
-                    className={`rounded-lg px-4 py-1.5 text-sm transition-colors ${
+                    className={`cursor-pointer rounded-lg px-4 py-1.5 text-sm font-medium transition-all duration-200 ${
                       doneToday
-                        ? "bg-emerald-500/20 text-emerald-300"
-                        : "border border-white/10 text-zinc-300 hover:bg-white/5"
+                        ? "bg-emerald-500/20 text-emerald-300 ring-1 ring-inset ring-emerald-400/25"
+                        : "border border-white/10 text-zinc-300 hover:border-white/20 hover:bg-white/[0.05]"
                     }`}
                   >
                     {doneToday ? "Bugün tamam ✓" : "Bugün işaretle"}
                   </button>
-                  <button onClick={() => removeHabit(h.id)} className="text-xs text-rose-400 hover:text-rose-300">
+                  <button
+                    onClick={() => removeHabit(h.id)}
+                    className="cursor-pointer text-xs font-medium text-rose-400 transition-colors hover:text-rose-300"
+                  >
                     Sil
                   </button>
                 </div>
